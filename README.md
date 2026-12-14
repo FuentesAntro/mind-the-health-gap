@@ -834,7 +834,7 @@ La versión v1.0.0 fue archivada mediante la integración de GitHub con Zenodo. 
 
 El análisis tiene carácter exploratorio. Las decisiones metodológicas se refinaron después de la exploración inicial y no forman parte de un protocolo prerregistrado.
 
-Se ha utilizado IA generativa como apoyo al desarrollo de código, la documentación y la redacción científica. La revisión de los procedimientos, la comprobación de los resultados y su interpretación corresponden al autor.
+Se ha utilizado IA generativa como apoyo al desarrollo de código. La revisión de los procedimientos, la comprobación de los resultados y su interpretación corresponden al autor.
 
 La evaluación STROBE es preliminar y no equivale a una certificación. El depósito del software en Zenodo facilita su preservación y citación, pero no implica revisión científica por pares ni validación independiente de los resultados.
 
