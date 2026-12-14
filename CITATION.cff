@@ -1,19 +1,41 @@
 
 cff-version: 1.2.0
-message: "If you use this project, please cite it."
+message: "If you use this project, please cite the archived version of the software."
 title: "Mind the Health Gap: Socioeconomic inequalities in unmet mental healthcare needs in Spain"
 type: software
 authors:
   - family-names: "Fuentes Moreno"
     given-names: "Antonio"
+    orcid: "https://orcid.org/0009-0006-1203-1797"
 version: "1.0.0"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.25191742"
+repository-code: "https://github.com/FuentesAntro/mind-the-health-gap"
+url: "https://doi.org/10.5281/zenodo.25191742"
+license: MIT
+abstract: >-
+  Independent exploratory cross-sectional research software investigating
+  socioeconomic inequalities in unmet mental healthcare needs in Spain using
+  the Spanish Health Survey 2025 (ESdE 2025). The workflow integrates adult
+  and household microdata with Python, SQL and DuckDB, and estimates
+  survey-weighted descriptive statistics, multivariable logistic regression,
+  adjusted probabilities and marginal contrasts in R. It includes sensitivity
+  analyses, missing-data assessment, automated tests and scientific reporting
+  with Quarto. Individual-level microdata are not redistributed. Statistical
+  inference relies on an approximate survey design; findings are associative,
+  not causal. The MIT license applies to the original source code, not to
+  third-party data or documentation.
 keywords:
-  - health data analytics
-  - medical anthropology
-  - social epidemiology
-  - mental health
-  - health inequalities
+  - Health Data Analytics
+  - Medical Anthropology
+  - Social Epidemiology
+  - Mental Health
+  - Health Inequalities
+  - Social Determinants of Health
+  - Biostatistics
   - Python
   - R
   - SQL
   - ESdE 2025
+  - Open Science
+  - Reproducible Research
