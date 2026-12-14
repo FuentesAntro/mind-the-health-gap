@@ -823,13 +823,17 @@ Fuentes Moreno, A. (2026). *Mind the Health Gap: Socioeconomic inequalities in u
 ### BibTeX
 
 ```bibtex
+
 @software{fuentes_moreno_2026_mind_health_gap,
-  author = {Fuentes Moreno, Antonio},
-  title  = {Mind the Health Gap: Socioeconomic Inequalities
-            in Unmet Mental Healthcare Needs in Spain},
-  year   = {2026},
-  url    = {https://github.com/FuentesAntro/mind-the-health-gap}
+  author    = {Fuentes Moreno, Antonio},
+  title     = {{Mind the Health Gap}: Socioeconomic inequalities in unmet mental healthcare needs in Spain},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25191742},
+  url       = {https://doi.org/10.5281/zenodo.25191742}
 }
+
 ```
 
 La referencia se actualizará cuando se publique una versión archivada con DOI. Los microdatos y documentos oficiales deben citarse adicionalmente conforme a las indicaciones de sus proveedores.
@@ -844,6 +848,7 @@ La referencia se actualizará cuando se publique una versión archivada con DOI.
 - Quesada, J., Hart, L. K., & Bourgois, P. (2011). Structural vulnerability and health: Latino migrant laborers in the United States. *Medical Anthropology, 30*(4), 339–362. [Artículo](https://pubmed.ncbi.nlm.nih.gov/21777121/).
 - Hernán, M. A., Hernández-Díaz, S., & Robins, J. M. (2004). A structural approach to selection bias. *Epidemiology, 15*(5), 615–625. [DOI](https://doi.org/10.1097/01.ede.0000135174.63482.43).
 - STROBE Initiative. [Checklist for cross-sectional observational studies](https://www.strobe-statement.org/checklists/).
+- Fuentes Moreno, A. (2026). Mind the Health Gap: Socioeconomic inequalities in unmet mental healthcare needs in Spain (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25191742
 
 Selección de referencias de partida utilizada en el informe científico, no una revisión sistemática de la literatura.
 
