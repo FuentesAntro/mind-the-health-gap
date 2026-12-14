@@ -1,0 +1,213 @@
+---
+title: "Mind the Health Gap"
+subtitle: "Socioeconomic inequalities in unmet mental healthcare needs in Spain: an exploratory cross-sectional analysis of ESdE 2025"
+author: "Antonio Fuentes Moreno"
+date: 2026-12-14
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+    theme: cosmo
+execute:
+  echo: false
+  warning: false
+---
+
+> Technical report — draft for author review. This is an independent exploratory analysis, not an official INE publication or a peer-reviewed article.
+
+```{r}
+#| label: setup
+root <- if (dir.exists('../results')) '..' else '.'
+read_result <- function(name) read.csv(file.path(root, 'results', name))
+inc <- read_result('income_inequalities.csv')
+mar <- read_result('adjusted_probabilities.csv')
+ctr <- read_result('marginal_contrasts.csv')
+or <- read_result('logistic_regression_results.csv')
+sens <- read_result('sensitivity_global_tests.csv')
+miss <- read_result('missing_data_summary.csv')
+bounds <- read_result('missing_data_bounds.csv')
+missing_ci <- read_result('missing_income_ci_corrected.csv')
+overall <- read_result('weighted_summary.csv')
+participants <- read_result('participant_characteristics.csv')
+stopifnot(nrow(participants) == 3, identical(as.integer(participants$sample_size), c(3215L, 2433L, 782L)))
+labels <- c('< 1,100 EUR', '1,100–1,649 EUR', '1,650–2,299 EUR', '2,300–3,799 EUR', '3,800 EUR or more')
+stopifnot(nrow(inc)==5, nrow(mar)==5, nrow(ctr)==4, sum(inc$sample_size)==3215)
+fmt <- function(x) sprintf('%.2f',x)
+```
+
+# Abstract
+
+**Background:** Economic resources may shape the ability to obtain mental healthcare in Spain. **Objective:** To examine associations between monthly net household income and self-reported unmet mental healthcare needs. **Methods:** Adult and household microdata from ESdE 2025 were integrated using Python and SQL. Survey-weighted descriptive estimates, logistic regression and standardized predicted probabilities were calculated in R. The original sampling design could not be fully reconstructed. **Results:** Among 3,248 respondents reporting a need for mental healthcare, the weighted proportion reporting unmet needs was `r fmt(overall$weighted_pct[1])`%. The regression sample comprised 3,215 respondents with known income. The adjusted probability difference for the second income category compared with the highest category was 12.32 percentage points (approximate 95% CI 5.62–19.01). **Conclusion:** The results suggest socioeconomic inequalities among respondents reporting a need for mental healthcare. They do not establish causal effects.
+
+# Background and objective
+
+Access to healthcare involves more than the availability of services. The framework of Levesque, Harris and Russell (2013) distinguishes dimensions relating to the recognition of needs, acceptability, availability, affordability and appropriateness of care. Economic resources and institutional barriers may jointly influence the ability to seek and obtain services.
+
+In Spain, Urbanos-Garrido and Agúndez (2025) investigated socioeconomic inequalities using the 2014 and 2020 European Health Interview Survey. Their analysis identifies disadvantages in access to specialized mental healthcare. The present analysis differs in its outcome (unmet need for any reported reason), its income measure and its analytic strategy. It is not a direct replication or a time-trend analysis.
+
+The research question is: how is net monthly household income associated with unmet mental healthcare needs among people aged 15 years or older reporting a need for care in Spain?
+
+# Methods
+
+## Data and population
+
+This exploratory cross-sectional study uses anonymised public microdata from the Encuesta de Salud de España 2025 (INE and Ministry of Health). Fieldwork took place from April 2025 to March 2026. The adult file included 21,641 records. The household file contained 51,295 member records corresponding to 21,905 households. Household-level variables were checked for within-household consistency before a left join using CCAA and IDENTHOGAR. All adult records were matched without increasing the number of rows.
+
+Of the adult respondents, 17,850 reported no need for mental healthcare, 543 did not answer M4, and 3,248 reported a need. Of the latter, 788 reported unmet needs. Thirty-three had unknown income and were excluded from the regression analyses, leaving 3,215 respondents and 782 events.
+
+## Participant selection
+
+```{mermaid}
+flowchart TD
+    A["ESdE 2025 adult sample: n = 21,641"]
+    B["Excluded: n = 18,393<br/>No reported need: 17,850<br/>M4 nonresponse: 543"]
+    C["Reported mental healthcare need: n = 3,248"]
+    D["Excluded: missing income, n = 33"]
+    E["Final analytical sample: n = 3,215"]
+    F["Met needs: n = 2,433"]
+    G["Unmet needs: n = 782"]
+    A --> B
+    A --> C
+    C --> D
+    C --> E
+    E --> F
+    E --> G
+```
+
+Participant selection is shown using unweighted counts.
+
+## Measures
+
+The binary outcome is derived from M4, which refers to mental healthcare needed in the previous 12 months. Code 1 represents needs fully met (outcome 0); code 2 represents needs not fully met (outcome 1). Codes 3 and 9 are excluded from the conditional outcome analysis. M5 describes the main reason for unmet care.
+
+Monthly net household income (INGRESOS) is classified into five original categories, with 3,800 EUR or more as reference; code 99 is treated as missing. Income is categorical rather than a continuous trend or a quintile. Covariates are age in decades, sex as recorded in the survey and household size (adult plus minor members).
+
+## Statistical analysis
+
+We used the adult expansion weight (FACTORADULTO). The approximate survey design uses the interaction of autonomous community and household stratum, treating individuals as independent primary units because census-section identifiers were not available in the analytic files. Consequently, standard errors, confidence intervals and tests are approximate and may differ from results based on the full sampling design. The design is constructed before restricting to the target subpopulation.
+
+Two survey-weighted logistic models were fitted using `survey::svyglm` with a quasibinomial family: model 1 includes income, age and sex; model 2 additionally includes household size. Both use the same complete-case sample. Age, sex and household size are adjustment variables chosen for their substantive relevance, not a demonstrated sufficient causal adjustment set. Standardized predicted probabilities and contrasts in percentage points were estimated with `svypredmeans` and `svycontrast`. Intervals are pointwise, without multiplicity adjustment. The global income association was evaluated with a Wald test.
+
+The framework was refined after initial exploration; the models are exploratory rather than preregistered. The analysis conditions on self-reported need and could therefore be affected by selection bias (Hernán et al., 2004).
+
+Sensitivity analyses restricted the sample to ages 18+, restricted it to direct respondents, modelled age using natural splines, and compared the approximate stratified design with a weights-only design. Missingness was described and extreme scenarios for M4 nonresponse were calculated; these are not imputations or confidence intervals.
+
+# Results
+
+## Participant characteristics
+
+The analytical sample comprised 3,215 respondents, of whom 782 reported unmet mental healthcare needs. Sample sizes are unweighted counts; means and percentages are weighted using the adult expansion factor. Percentages describe the composition of each outcome group, not the probability of unmet need within a demographic or income category.
+
+```{r}
+#| label: tbl-participants
+#| tbl-cap: "Characteristics of the analytical sample by healthcare access status."
+fields <- c("sample_size", "mean_age", "male_pct", "female_pct",
+            "mean_household_size", paste0("income_group", 1:5, "_pct"))
+row_labels <- c("Sample size (unweighted n)", "Mean age (years)",
+                "Men (%)", "Women (%)", "Mean household size",
+                "Income below 1,100 EUR (%)", "Income 1,100–1,649 EUR (%)",
+                "Income 1,650–2,299 EUR (%)", "Income 2,300–3,799 EUR (%)",
+                "Income 3,800 EUR or more (%)")
+stopifnot(all(fields %in% names(participants)))
+pt <- t(as.matrix(participants[, fields]))
+pt_text <- matrix(sprintf("%.2f", pt), nrow = nrow(pt), ncol = ncol(pt))
+pt_text[1, ] <- formatC(as.integer(pt[1, ]), format = "d", big.mark = ",")
+tab <- data.frame(Characteristic = row_labels, pt_text, check.names = FALSE)
+names(tab)[-1] <- participants$group
+knitr::kable(tab, align = c("l", "r", "r", "r"))
+```
+
+Women represented 68.71% of the weighted unmet-needs group, compared with 61.61% of the met-needs group. The highest income category represented 11.41% and 17.64% of these groups, respectively. These descriptive differences are not adjusted estimates.
+
+## Weighted descriptive estimates
+
+The overall weighted estimate was 24.39% (approximate 95% CI 22.57–26.22%) among the 3,248 respondents reporting a need. The principal reported barriers were waiting lists (41.36%) and financial reasons (26.70%) in weighted terms, using all 788 unmet-need cases as the denominator, including M5 nonresponse.
+
+```{r}
+#| label: tbl-descriptive
+#| tbl-cap: "Observed counts and weighted, unadjusted estimates by household income."
+knitr::kable(data.frame(Income=labels[inc$income_group], n=inc$sample_size, Events=inc$unmet_cases, `Weighted %`=fmt(inc$weighted_pct), check.names=FALSE))
+```
+
+## Regression and adjusted probabilities
+
+The global income test in model 2 yielded an approximate p-value of 0.0067. The three lowest income categories had odds ratios above one with pointwise confidence intervals excluding one, compared with the highest income category. Odds ratios should not be read as probability ratios.
+
+```{r}
+#| label: tbl-or
+#| tbl-cap: "Adjusted odds ratios (model 2). Reference: highest income group."
+m2 <- subset(or, model=='Model 2' & grepl('^income_group', variable))
+knitr::kable(data.frame(Income=labels[as.integer(sub('income_group','',m2$variable))], OR=fmt(m2$odds_ratio), `Approx. 95% CI`=paste(fmt(m2$ci_lower),fmt(m2$ci_upper),sep='–'), check.names=FALSE))
+```
+
+```{r}
+#| label: fig-adjusted
+#| fig-cap: "Standardized predicted probabilities among respondents reporting a need for mental healthcare."
+knitr::include_graphics(file.path(root,'figures','final_adjusted_probabilities.png'))
+```
+
+```{r}
+#| label: tbl-contrasts
+#| tbl-cap: "Adjusted probability differences relative to the highest income category (percentage points)."
+knitr::kable(data.frame(Comparison=labels[as.integer(sub('group([1-4])_vs_5','\\1',ctr$comparison))], `Difference (pp)`=fmt(ctr$difference_pp), `Approx. 95% CI`=paste(fmt(ctr$ci_lower),fmt(ctr$ci_upper),sep='–'), check.names=FALSE))
+```
+
+```{r}
+#| label: fig-contrasts
+#| fig-cap: "Adjusted probability contrasts. Pointwise approximate 95% confidence intervals."
+knitr::include_graphics(file.path(root,'figures','final_marginal_differences.png'))
+```
+
+## Sensitivity and missing data
+
+The direction and magnitude of income associations were similar across the examined sensitivity models. These checks do not address every source of residual confounding or the missing cluster identifiers.
+
+```{r}
+#| label: tbl-sensitivity
+#| tbl-cap: "Sensitivity analyses: global income tests."
+knitr::kable(sens, digits=4)
+```
+
+```{r}
+#| label: fig-sensitivity
+#| fig-cap: "Sensitivity analysis of adjusted income odds ratios."
+knitr::include_graphics(file.path(root,'figures','sensitivity_analysis.png'))
+```
+
+M4 nonresponse affected 543 of 21,641 respondents. Income was missing for 33 of the 3,248 respondents reporting a need. Complete-case analysis is not guaranteed to be unbiased. In the extreme scenarios, treating all M4 nonrespondents as needing care and either fully receiving or not fully receiving it yields the following hypothetical bounds on the weighted conditional proportion.
+
+```{r}
+#| label: tbl-bounds
+#| tbl-cap: "Extreme nonresponse scenarios; not confidence intervals."
+knitr::kable(bounds, digits=2)
+```
+
+# Discussion
+
+The analysis suggests higher unmet need in several lower and middle income categories relative to the highest income category. The pattern is not strictly monotonic: the second income category has the largest estimated probability. Adjustment for age, sex and household size does not remove the observed association, and the estimated differences are stable under the sensitivity specifications considered.
+
+The findings can be interpreted through medical anthropology and social epidemiology. Structural vulnerability (Quesada et al., 2011) provides a conceptual lens for understanding how material and institutional constraints shape possibilities for care. The framework was developed in a different population and is used here as an interpretive lens, not empirical evidence about Spanish respondents. Waiting lists and financial barriers in M5 motivate consideration of availability and affordability. The data do not establish whether people substituted private for public services or why the second income category has the highest estimate. These questions require further investigation, potentially using qualitative research.
+
+The findings are broadly consistent with the direction of socioeconomic disadvantages described by Urbanos-Garrido and Agúndez (2025), but the measures and denominators differ. The present estimates cannot be used to claim that inequality has increased since 2020.
+
+## Limitations
+
+The cross-sectional design cannot establish temporal order or causality. Self-reported need is affected by perceptions and may be influenced by stigma or access itself; restricting the analysis to respondents reporting need could introduce selection bias. Income is household-level and categorical, not equivalised disposable income. Severity of need, education, employment and regional differences may contribute to residual confounding. The original clustered sampling structure is unavailable in the analytic files, so the precision of estimates and statistical tests is uncertain. Missingness and proxy responses may influence results. Sensitivity checks cannot resolve all these limitations.
+
+# Conclusion
+
+Among respondents reporting a need for mental healthcare in Spain, lower and middle income groups showed higher estimated unmet needs than the highest income group. The findings support further investigation of socioeconomic barriers to healthcare access, but do not establish causal effects or identify the mechanisms behind the observed differences.
+
+# Reproducibility and transparency
+
+Python and DuckDB were used for data preparation and integration; R was used for weighted inference. Ten automated tests passed locally, including agreement between Python and R estimates. These tests establish selected technical properties and regression checks, not independent scientific validation. This report reads aggregate CSV outputs and generated figures; the preceding scripts must be run separately to regenerate them. No individual microdata are required to render the report. Full reproduction in a clean environment remains to be verified. Generative AI assisted with code development and drafting; the author must review and verify the analysis and interpretation before publication. STROBE is a reporting guide, not a certification; checklist completion remains pending.
+
+# References
+
+- INE and Ministry of Health. Encuesta de Salud de España 2025. [Official data and documentation](https://www.sanidad.gob.es/estadEstudios/estadisticas/encuestaSaludEspana/home_2025.htm).
+- Urbanos-Garrido, R. M., & Agúndez, L. (2025). Therapy, pills and unmet needs for financial reasons: socioeconomic inequalities and inequities in access to mental health care in Spain 2014–2020. *Applied Health Economics and Health Policy*, 23, 885–903. [Article](https://doi.org/10.1007/s40258-025-00961-0). [Correction](https://doi.org/10.1007/s40258-025-01003-5).
+- Levesque, J.-F., Harris, M. F., & Russell, G. (2013). Patient-centred access to health care: conceptualising access at the interface of health systems and populations. *International Journal for Equity in Health*, 12, 18. [DOI](https://doi.org/10.1186/1475-9276-12-18).
+- Quesada, J., Hart, L. K., & Bourgois, P. (2011). Structural vulnerability and health: Latino migrant laborers in the United States. *Medical Anthropology*, 30(4), 339–362. [Article](https://pubmed.ncbi.nlm.nih.gov/21777121/).
+- Hernán, M. A., Hernández-Díaz, S., & Robins, J. M. (2004). A structural approach to selection bias. *Epidemiology*, 15(5), 615–625. [DOI](https://doi.org/10.1097/01.ede.0000135174.63482.43).
+- STROBE Initiative. [Checklist for cross-sectional studies](https://www.strobe-statement.org/checklists/).

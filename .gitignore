@@ -1,0 +1,36 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Individual-level survey microdata
+data/raw/
+data/processed/
+*.parquet
+
+# R temporary files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Quarto temporary files
+.quarto/
+*_cache/
+*.knit.md
+
+# IDE configuration
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Environment variables and credentials
+.env
+.env.*

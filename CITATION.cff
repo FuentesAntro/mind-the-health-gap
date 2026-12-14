@@ -1,0 +1,19 @@
+
+cff-version: 1.2.0
+message: "If you use this project, please cite it."
+title: "Mind the Health Gap: Socioeconomic inequalities in unmet mental healthcare needs in Spain"
+type: software
+authors:
+  - family-names: "Fuentes Moreno"
+    given-names: "Antonio"
+version: "1.0.0"
+keywords:
+  - health data analytics
+  - medical anthropology
+  - social epidemiology
+  - mental health
+  - health inequalities
+  - Python
+  - R
+  - SQL
+  - ESdE 2025

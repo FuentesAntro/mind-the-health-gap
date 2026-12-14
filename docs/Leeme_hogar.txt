@@ -1,0 +1,49 @@
+#########################################################################################################################
+INSTITUTO NACIONAL DE ESTADÍSTICA	www.ine.es
+
+FICHEROS DE MICRODATOS
+	OPERACIÓN: Encuesta de Salud de España. Fichero hogar (ESdEhogar)
+	AÑO 2025
+
+Leeme.txt
+############################################################
+
+
+Este directorio contiene:
+
+1- Este archivo (Leeme.txt)
+2- Un fichero Excel con el diseño de registro de los microdatos ("dr_ESdEhogar_2025.xlsx")
+3- Un fichero JSON con el diseño de registro de los microdatos ("dr_ESdEhogar_2025.json")
+4- El fichero de microdatos en formato txt, ancho fijo ("md_ESdEhogar_2025.txt"). La longitud de cada
+   variable se puede consultar en el fichero Excel del diseño de registro "dr_ESdEhogar_2025.xlsx"
+5- El fichero de microdatos en formato parquet ("md_ESdEhogar_2025.parquet") que tiene embebido
+   internamente el fichero JSON del diseño de registro "dr_ESdEhogar_2025.json"
+6- Cinco directorios: CSV, R, SAS, SPSS, STATA
+
+
+Contenido de los directorios:
+
+1- El directorio CSV contiene:
+	a) El fichero de microdatos en formato CSV, el separador es la TABULACIÓN ("ESdEhogar_2025.tab")
+
+2- El directorio R contiene:
+	a) El fichero de microdatos en formato RData ("ESdEhogar_2025.RData")
+
+3- El directorio SAS contiene:
+	a) Fichero de microdatos en formato SAS, con los datos codificados (es decir,
+	   las variables cualitativas son un código numérico, por ejemplo '40' en lugar
+	   de "Segovia" ("ESdEhogar_2025.sas7bdat")
+	b) Programa SAS con las sentencias para dar formato a las variables del fichero
+	   de microdatos anterior ("ESdEhogar_2025_conFormato.sas")
+
+4- El directorio SPSS contiene:
+	a) Fichero de microdatos en formato SPSS, con los diccionarios de las variables
+	   integrados ("ESdEhogar_2025.sav")
+
+5- El directorio STATA contiene:
+	a) Fichero de microdatos en formato STATA, sin los diccionarios de las variables
+	   integrados ("ESdEhogar_2025.dta"). Las etiquetas de las variables y valores pueden consultarse en el
+	   fichero Excel del diseño de registro "dr_ESdEhogar_2025.xlsx"
+	   que está en la misma carpeta que este fichero "Leeme.txt"
+
+#########################################################################################################################

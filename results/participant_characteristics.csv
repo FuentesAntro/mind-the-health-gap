@@ -1,0 +1,4 @@
+"group","sample_size","mean_age","male_pct","female_pct","mean_household_size","income_group1_pct","income_group2_pct","income_group3_pct","income_group4_pct","income_group5_pct"
+"Overall",3215,44.29,36.65,63.35,2.73,14.81,17.07,29.45,22.55,16.11
+"Met needs",2433,44.42,38.39,61.61,2.73,14.42,16.06,28.69,23.19,17.64
+"Unmet needs",782,43.88,31.29,68.71,2.7,16.02,20.17,31.8,20.59,11.41
